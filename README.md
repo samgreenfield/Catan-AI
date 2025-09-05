@@ -1,8 +1,26 @@
-# README for CATAN-AI Project
-Team: Liam Coveney, Sam Greenfield, Xander Minch
+# CatanAI: AI Agent for *Settlers of Catan*
+
+## Run our code
+If you want to try out our game (and you should), you have two main options we've implemented. They are as follows:
+- If you want to play against a couple of our minimax agents, as a human, uncomment lines 471-478 of catanGame.py and run the full python script. You'll begin by placing settlements by clicking on the circle marker you desire. From there, you'll see the minimaxPlayers make their moves quickly. Make your second move, and click Roll Dice to get started. (NOTE: For some aspects of the game when playing as a human, you will have to answer questions in the terminal having to do with trading and discarding. If the game looks like it is stuck, this is likely because you need to answer a question in the terminal.)
+- To watch our minimaxPlayer try to beat two random players, run customGame.py as-is. This will loop through the defined numGames number of games with a minimax player playing against two random players. (NOTE: If likes 471-476 of catanGame are uncommented, customGame will not work properly, as the games will not close after finishing.) After the games have finished, you can look at the CatanGameSimResults.xlsx spreadsheet to view game statistics for that run.
+- Dependencies: The following are all required to run this project:
+    - dill (for saving and loading states)
+    - os
+    - queue
+    - numpy
+    - sys
+    - pygame
+    - string
+    - openpyxl (for saving game data in customGame.py)
+    - random
+    - math
+    - collections
+    - copy
+    - time
 
 ## Code adapted from other sources
-As the base of this project, we cloned the repository at https://github.com/kvombatkere/Catan-AI.git. The license from the original repository is copied into this project to give credit as requested to Karan Vombatkere. This repository is a very basic model of the board game Catan. The intent of the original author was to use machine learning to train an AI player to play Catan. From this code, we took the following files. For each file, the modifications we made to it are listed.
+As the base of this project, we cloned the repository at https://github.com/kvombatkere/Catan-AI.git. This repository is a very basic model of the board game Catan. The intent of the original author was to use machine learning to train an AI player to play Catan. From this code, we took the following files. For each file, the modifications we made to it are listed.
 - board.py: Defines catanBoard class, which includes all static information about the game, including the order of resource hexes, order of numbers, game window size, port position, and the stack of development cards (limited numbers of each). On initialization, the board shuffles itself until a valid configuration has been reached. 
     - No major changes
 - catanGame.py: Defines catanGame class, which is the entirety of a given game of Catan. The class stores important game variables such as board, gameOver, maxPoints, currPlayer, numPlayers, playerQueue, playerTypes, playerNames, and boardView (see gameView). Its methods also include most of the game logic, including initial settlement and road building, gameState saving and loading, building, robber movement, die rolls, and resource distribution. The main function, however, is in the pygame event loop, which detects clicks on buttons and applies the given command to the game and board.
@@ -86,23 +104,4 @@ The other files in the project are ones that we created and implemented from scr
     - simulateDiceRoll function: Deep copies the gameState, distributes resources based on the dice roll, includes logic for 7-rolls (discard and move robber).
     - initial_setup function: Places a settlement at a maximum-production node and a random valid road connected to the settlement.
 - randomPlayer.py: Defines randomPlayer class, which inherits from player. It is essentially minimaxPlayer without smart logic. It's move function lists all possible moves and chooses a random move. Its moveRobber function chooses a random hex, and its initial_setup function chooses random valid settlements and roads.
-
-## Run our code
-If you want to try out our game (and you should), you have two main options we've implemented. They are as follows:
-- If you want to play against a couple of our minimax agents, as a human, uncomment lines 471-478 of catanGame.py and run the full python script. You'll begin by placing settlements by clicking on the circle marker you desire. From there, you'll see the minimaxPlayers make their moves quickly. Make your second move, and click Roll Dice to get started. (NOTE: For some aspects of the game when playing as a human, you will have to answer questions in the terminal having to do with trading and discarding. If the game looks like it is stuck, this is likely because you need to answer a question in the terminal.)
-- To watch our minimaxPlayer try to beat two random players, run customGame.py as-is. This will loop through the defined numGames number of games with a minimax player playing against two random players. (NOTE: If likes 471-476 of catanGame are uncommented, customGame will not work properly, as the games will not close after finishing.) After the games have finished, you can look at the CatanGameSimResults.xlsx spreadsheet to view game statistics for that run.
-- Dependencies: The following are all required to run this project:
-    - dill (for saving and loading states)
-    - os
-    - queue
-    - numpy
-    - sys
-    - pygame
-    - string
-    - openpyxl (for saving game data in customGame.py)
-    - random
-    - math
-    - collections
-    - copy
-    - time
     
